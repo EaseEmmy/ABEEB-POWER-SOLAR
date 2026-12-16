@@ -1,0 +1,87 @@
+/* Hallmark · v2.0.0 · Abeeb Power Technology · editorial energy · navy-led, restrained gold · design foundation */
+/* Critique: establish reusable brand tokens and primitives; existing page compositions remain unchanged. */
+:root {
+  --color-brand-navy: #071D3B;
+  --color-brand-navy-deep: #0C2A52;
+  --color-brand-gold: #E99A18;
+  --color-brand-gold-hover: #F2B13F;
+  --color-brand-white: #FFFFFF;
+  --color-brand-silver: #B8BEC8;
+
+  --color-surface: var(--color-brand-white);
+  --color-surface-soft: #F3F5F8;
+  --color-ink: #0F1B2D;
+  --color-ink-muted: #4A5668;
+  --color-border: #DDE2EA;
+  --color-input-border: #9AA5B5;
+  --color-border-on-dark: rgb(184 190 200 / 18%);
+  --color-focus: var(--color-brand-gold);
+  --color-error: #B3261E;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-ink: #073B1E;
+  --color-overlay: rgb(7 29 59 / 94%);
+  --color-navy-overlay-strong: rgb(7 29 59 / 96%);
+  --color-navy-overlay-mid: rgb(7 29 59 / 68%);
+  --color-navy-overlay-light: rgb(7 29 59 / 42%);
+  --color-navy-overlay-faint: rgb(7 29 59 / 20%);
+  --color-shadow: rgb(0 0 0 / 25%);
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --text-display: clamp(2.2rem, 5.5vw, 4rem);
+  --text-section: clamp(1.6rem, 3.4vw, 2.4rem);
+  --text-subheading: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.15rem;
+  --text-small: 0.9rem;
+  --text-caption: 0.875rem;
+  --text-control: 1rem;
+  --text-numeral: 1.5rem;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.15;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-section: clamp(3rem, 7vw, 5.5rem);
+
+  --container-width: 72.5rem;
+  --container-gutter: 1.25rem;
+  --container-gutter-total: 2.5rem;
+  --navigation-height: 4.5rem;
+  --control-height: 3rem;
+
+  --radius-control: 0.5rem;
+  --radius-input: 0.625rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+  --border-width: 1px;
+  --border-width-strong: 2px;
+
+  --shadow-floating: 0 6px 20px var(--color-shadow);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --motion-fast: 150ms;
+  --motion-standard: 220ms;
+  --motion-slow: 400ms;
+
+  --ratio-hero: 4 / 5;
+  --ratio-product: 4 / 3;
+  --ratio-project: 4 / 3;
+  --icon-size-inline: 1.25rem;
+  --icon-size-control: 1.5rem;
+
+  --z-header: 50;
+  --z-floating-action: 60;
+  --z-dialog: 100;
+}

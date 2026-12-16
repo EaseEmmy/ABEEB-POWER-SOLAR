@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: replace with the final domain once confirmed
+Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
