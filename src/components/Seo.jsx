@@ -15,7 +15,8 @@ export default function Seo({ title, description, path = "/" }) {
     setMeta("property", "og:title", full);
     setMeta("property", "og:description", description);
     if (siteConfig.domain) {
-      const url = `https://${siteConfig.domain}${path}`;
+      const basePath = import.meta.env.BASE_URL;
+      const url = `https://${siteConfig.domain}${basePath}${path.replace(/^\//, "")}`;
       let link = document.head.querySelector('link[rel="canonical"]');
       if (!link) { link = document.createElement("link"); link.rel = "canonical"; document.head.appendChild(link); }
       link.href = url;

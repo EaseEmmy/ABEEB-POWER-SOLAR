@@ -24,7 +24,6 @@ export default function ProjectGallery({ items }) {
           <li key={p.id}>
             <button className="gallery-item" onClick={() => setActive(i)} aria-label={`View larger: ${p.alt}`}>
               <Img src={p.src} alt={p.alt} ratio="4 / 3" />
-              {(p.title || p.location) && <span className="caption">{[p.title, p.location].filter(Boolean).join(" · ")}</span>}
             </button>
           </li>
         ))}

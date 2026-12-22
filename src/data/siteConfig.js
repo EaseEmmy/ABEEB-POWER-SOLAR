@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "Abeeb Power Technology",
   tagline: "Light Up Everything.",
   owner: "Olatinde Abeeb",
-  domain: null, // TODO: confirm final domain
+  domain: "easeemmy.github.io",
   phone: { display: "07041749302", tel: "+2347041749302" },
   whatsapp: { display: "08027887020", intl: "2348027887020" },
   email: "abeebpowersolution@gmail.com",

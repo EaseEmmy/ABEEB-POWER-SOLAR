@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace with the final domain once confirmed
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://easeemmy.github.io/ABEEB-POWER-SOLAR/sitemap.xml

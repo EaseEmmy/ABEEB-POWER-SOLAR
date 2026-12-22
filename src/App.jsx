@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { FloatingWhatsApp } from "./components/WhatsApp";
+import SiteCursor from "./components/SiteCursor";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Products from "./pages/Products";
@@ -40,6 +41,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <SiteCursor />
     </>
   );
 }

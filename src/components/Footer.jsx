@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import Logo from "./Logo";
 import { nav, siteConfig as s } from "../data/siteConfig";
 
 export default function Footer() {
@@ -7,9 +6,13 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-grid">
         <div>
-          <Logo />
+          <Link to="/" className="footer-wordmark" aria-label="Abeeb Power home">
+            ABEEB <strong>POWER</strong>
+          </Link>
           <p className="muted-on-dark">{s.tagline}</p>
-          <p className="muted-on-dark small">Solar products and installation for homes, businesses and organisations. {s.coverage}.</p>
+          <p className="muted-on-dark small">
+            Solar products and installation for homes, businesses and organisations. {s.coverage}.
+          </p>
         </div>
         <div>
           <h3>Pages</h3>

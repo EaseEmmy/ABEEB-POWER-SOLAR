@@ -10,6 +10,13 @@ npm run dev
 npm run build
 ```
 
+## Deployment
+
+The `main` branch deploys to GitHub Pages at
+`https://easeemmy.github.io/ABEEB-POWER-SOLAR/` using `.github/workflows/deploy.yml`.
+The workflow builds the app with its repository base path and adds a `404.html` fallback so
+direct links to client-side routes work.
+
 ## Project map
 
 - `src/pages/` contains the seven page types: Home, About, Products, Product Details, Installation Services, Projects, and Contact.

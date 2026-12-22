@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import { WhatsAppLink } from "../components/WhatsApp";
-import { SectionHeading, Img, CTASection } from "../components/Pieces";
+import { SectionHeading } from "../components/Pieces";
 import ProductCard from "../components/ProductCard";
+import InstallationShowcase from "../components/InstallationShowcase";
+import ServiceMarquee from "../components/ServiceMarquee";
 import { products } from "../data/products";
 import { projects } from "../data/projects";
 import { testimonials } from "../data/testimonials";
@@ -122,6 +124,7 @@ function ArrowIcon() {
 }
 
 export default function Home() {
+  const productRailRef = useRef(null);
   const [activeProcessStep, setActiveProcessStep] = useState(0);
   const [hoveredProcessStep, setHoveredProcessStep] = useState(null);
   const [focusedProcessStep, setFocusedProcessStep] = useState(null);
@@ -138,6 +141,16 @@ export default function Home() {
   const demoAutonomyText = demoAutonomyMinutes === null
     ? "Select an appliance"
     : `~${Math.floor(demoAutonomyMinutes / 60)}h ${String(demoAutonomyMinutes % 60).padStart(2, "0")}m backup left`;
+
+  function scrollFeaturedProducts(direction) {
+    const rail = productRailRef.current;
+    const firstCard = rail?.querySelector(".product-card");
+    if (!rail || !firstCard) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(rail).columnGap) || 0;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    rail.scrollBy({ left: direction * (firstCard.getBoundingClientRect().width + gap), behavior });
+  }
 
   function toggleCircuit(circuitId) {
     setSelectedCircuits((current) => (
@@ -258,19 +271,24 @@ export default function Home() {
               <WhatsAppLink className="btn btn-outline" event="whatsapp_header_click">Chat on WhatsApp</WhatsAppLink>
             </div>
           </div>
-          <a
-            className="home-image-credit"
-            href="https://unsplash.com/license"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Illustrative solar image, Unsplash
-          </a>
         </div>
         <a className="home-scroll-link" href="#introduction">
           <span>Discover Abeeb Power</span>
           <span className="home-scroll-line" aria-hidden="true" />
         </a>
+      </section>
+
+      <section className="home-quote-cta section section-soft" aria-labelledby="home-quote-title" data-scroll-reveal="ready">
+        <div className="container home-quote-cta-inner">
+          <h2 id="home-quote-title">Get a free solar quote.</h2>
+          <p>Tell us what you want to power. We’ll help you explore suitable products and installation options.</p>
+          <WhatsAppLink className="home-quote-button" message={messages.general} event="whatsapp_home_quote_click">
+            <span>Request a free quote</span>
+            <span className="home-quote-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12" /></svg>
+            </span>
+          </WhatsAppLink>
+        </div>
       </section>
 
       <section className="home-intro section section-soft" id="introduction">
@@ -282,7 +300,6 @@ export default function Home() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption>Illustrative solar installation photography</figcaption>
           </figure>
           <div className="home-who-copy">
             <h2>Who We Are</h2>
@@ -344,6 +361,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ServiceMarquee />
 
       <section className="home-process section dark">
         <div className="container">
@@ -515,16 +534,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-featured section">
+      <section className="home-featured section dark">
         <div className="container">
           <div className="home-section-top" data-scroll-reveal="ready">
             <SectionHeading
-              title="Featured products."
-              intro="Browse current product options. Prices are shown when confirmed; otherwise, ask us for the current price."
+              title="Solar essentials, ready to explore."
+              intro="Shop batteries, hybrid solar systems and charge controllers. Ask us for current prices."
             />
-            <Link to="/products" className="text-link">View all products <ArrowIcon /></Link>
+            <div className="home-product-actions">
+              <Link to="/products" className="text-link text-link-light">Shop all products <ArrowIcon /></Link>
+              <div className="home-product-controls" aria-label="Featured product controls">
+                <button type="button" aria-label="Scroll products left" onClick={() => scrollFeaturedProducts(-1)}>
+                  <ArrowIcon />
+                </button>
+                <button type="button" aria-label="Scroll products right" onClick={() => scrollFeaturedProducts(1)}>
+                  <ArrowIcon />
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="grid-3 home-product-grid" data-scroll-reveal="ready">
+          <div className="home-product-grid" data-scroll-reveal="ready" ref={productRailRef} tabIndex={0} aria-label="Featured solar products">
             {products.slice(0, 3).map((product) => (
               <ProductCard key={product.slug} product={product} featured />
             ))}
@@ -537,25 +566,13 @@ export default function Home() {
           <div className="home-project-copy" data-scroll-reveal="ready">
             <h2>Installation project showcase.</h2>
             <p>
-              We’re preparing a gallery of completed work. Approved project photographs and details
-              will be added as they become available.
+              A closer look at completed solar installations by Abeeb Power Technology, from rooftop
+              panels to battery storage.
             </p>
             <Link to="/projects" className="btn btn-outline">Visit the projects gallery</Link>
           </div>
           <div className="home-project-frame" data-scroll-reveal="ready">
-            {projects.length > 0 ? (
-              <Img
-                src={projects[0].src}
-                alt=""
-                ratio="4 / 3"
-                label="Approved installation photography will appear here"
-              />
-            ) : (
-              <div className="img-slot" role="img" aria-label="Approved installation photography will appear here">
-                <span>Installation photography<br />to be added</span>
-              </div>
-            )}
-            <span className="home-project-caption">Abeeb Power Technology / Projects</span>
+            <InstallationShowcase items={projects} />
           </div>
         </div>
       </section>
@@ -584,15 +601,30 @@ export default function Home() {
       <section className="home-testimonials section" aria-labelledby="home-testimonials-title">
         <div className="container home-testimonial-layout">
           <div className="home-testimonial-heading" data-scroll-reveal="ready">
-            <h2 id="home-testimonials-title">Stories from our customers.</h2>
+            <p className="home-testimonial-kicker">Experiences with Abeeb Power</p>
+            <h2 id="home-testimonials-title">Power that earns people’s trust.</h2>
+            <p>Hear how our products, installation and support have made a difference.</p>
           </div>
           {testimonials.length > 0 ? (
             <div className="home-testimonial-list" data-scroll-reveal="ready">
-              {testimonials.map((testimonial) => (
-                <blockquote className="home-testimonial" key={testimonial.name}>
-                  <p>“{testimonial.quote}”</p>
-                  <footer>{testimonial.name}{testimonial.role ? `, ${testimonial.role}` : ""}</footer>
-                </blockquote>
+              {testimonials.map((testimonial, index) => (
+                <article className="home-testimonial" key={testimonial.id}>
+                  <span className="home-testimonial-rating" role="img" aria-label={`${testimonial.rating} out of 5 stars`}>
+                    {Array.from({ length: testimonial.rating }, (_, starIndex) => (
+                      <svg key={starIndex} viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 2.8 2.8 5.7 6.3.9-4.6 4.5 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.5 6.3-.9z" />
+                      </svg>
+                    ))}
+                  </span>
+                  <span className="home-testimonial-category">
+                    {String(index + 1).padStart(2, "0")} · {testimonial.category}
+                  </span>
+                  <h3>{testimonial.title}</h3>
+                  <blockquote>
+                    <p>“{testimonial.quote}”</p>
+                  </blockquote>
+                  <footer>{testimonial.role}</footer>
+                </article>
               ))}
             </div>
           ) : (
@@ -604,15 +636,6 @@ export default function Home() {
         </div>
       </section>
 
-      <div data-scroll-reveal="ready">
-        <CTASection
-          title="Ready to Power Your World?"
-          text="Tell us what you need and start a conversation with Abeeb Power Technology."
-          message={messages.general}
-          event="whatsapp_header_click"
-          label="Chat on WhatsApp"
-        />
-      </div>
     </>
   );
 }
