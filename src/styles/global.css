@@ -406,8 +406,8 @@ input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--colo
 .home-testimonial p{margin:0 0 var(--space-4);font-size:var(--text-lead)}
 .home-testimonial footer{color:var(--color-ink-muted);font-size:var(--text-small)}
 
-.footer-wordmark{display:inline-block;margin-bottom:var(--space-3);color:var(--white);font-family:var(--head);font-size:clamp(2rem,4vw,3.25rem);font-weight:var(--font-weight-bold);letter-spacing:-.055em;line-height:1;text-decoration:none}
-.footer-wordmark strong{color:var(--gold);font-weight:var(--font-weight-bold)}
+.footer-wordmark{display:inline-block;margin-bottom:var(--space-3);color:var(--white);font-family:var(--head);font-size:clamp(2.5rem,4vw,3.75rem);font-weight:var(--font-weight-extra-bold);letter-spacing:.015em;line-height:1;text-decoration:none}
+.footer-wordmark strong{color:var(--gold);font-weight:var(--font-weight-extra-bold)}
 
 .site-cursor{position:fixed;top:0;left:0;z-index:var(--z-cursor);display:grid;width:2.5rem;height:2.5rem;place-items:center;pointer-events:none;opacity:1;transform:translate(-50%,-50%);transition:opacity var(--motion-fast) var(--ease-standard)}
 .has-site-cursor .site-cursor[data-visible="false"]{opacity:0}
