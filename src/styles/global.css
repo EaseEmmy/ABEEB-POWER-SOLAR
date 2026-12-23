@@ -662,7 +662,7 @@ html.js[data-scroll-motion-ready="true"] [data-scroll-reveal="visible"]{opacity:
 .installation-hero-copy p{max-width:54ch;margin:0;color:var(--white);font-size:var(--text-lead)}
 .installation-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3);margin-top:var(--space-5)}
 .installation-hero-actions .btn{border-radius:var(--radius-pill)}
-.installation-scroll-link{position:absolute;right:var(--container-gutter);bottom:var(--space-5);z-index:2;display:grid;justify-items:center;gap:var(--space-2);color:var(--white);font-size:var(--text-caption);text-decoration:none}
+.installation-scroll-link{position:absolute;left:var(--container-gutter);bottom:var(--space-5);z-index:2;display:grid;justify-items:center;gap:var(--space-2);color:var(--white);font-size:var(--text-caption);text-decoration:none}
 .installation-scroll-link span:last-child{width:1px;height:2.25rem;background:var(--gold)}
 .installation-highlights{padding:0 0 var(--space-7);background:var(--navy)}
 .installation-highlights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}

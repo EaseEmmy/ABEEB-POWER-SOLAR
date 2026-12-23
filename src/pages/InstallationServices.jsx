@@ -85,7 +85,7 @@ export default function InstallationServices() {
       <section className="installation-hero" aria-labelledby="installation-title">
         <img
           className="installation-hero-image"
-          src={publicAsset("/images/installation/installation-hero.jpg")}
+          src={publicAsset("/images/installation/installation-residential.jpg")}
           alt=""
           fetchPriority="high"
         />
@@ -193,7 +193,7 @@ export default function InstallationServices() {
         <div className="container installation-why-grid">
           <div className="installation-why-image">
             <img
-              src={publicAsset("/images/installation/installation-residential.jpg")}
+              src={publicAsset("/images/installation/installation-roof-system.jpg")}
               alt="Solar panels installed on the roof of a home."
               loading="lazy"
               decoding="async"
