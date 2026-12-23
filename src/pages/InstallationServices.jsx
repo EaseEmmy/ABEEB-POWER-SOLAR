@@ -1,5 +1,4 @@
 import Seo from "../components/Seo";
-import { CTASection } from "../components/Pieces";
 import { WhatsAppLink } from "../components/WhatsApp";
 import { publicAsset } from "../data/siteConfig";
 import { messages } from "../lib/whatsapp";
@@ -25,28 +24,36 @@ const reasons = [
 
 const installationServices = [
   {
+    label: "Residential",
     title: "Solar panel installation",
     text: "Discuss a rooftop or ground-mounted solar setup for your property.",
-    image: "/images/installation/installation-roof-system.jpg",
+    image: "/images/installation/installation-residential.jpg",
     alt: "A home rooftop fitted with solar panels.",
+    focus: ["Roof and available space", "Energy priorities", "System options"],
   },
   {
+    label: "Storage",
     title: "Battery storage and backup",
     text: "Explore energy storage for the times your property needs backup power.",
     image: "/images/installation/installation-inverter-system.jpg",
     alt: "Power equipment mounted in an outdoor cabinet.",
+    focus: ["Backup needs", "Battery options", "Inverter compatibility"],
   },
   {
+    label: "System care",
     title: "Installation planning",
     text: "Talk through your property, the installation scope and equipment options.",
     image: "/images/installation/installation-teamwork.jpg",
     alt: "A solar technician checking a panel installation.",
+    focus: ["Site requirements", "Equipment placement", "Installation scope"],
   },
   {
+    label: "Commercial",
     title: "Commercial solar",
     text: "Discuss solar options for a business, workplace or institution.",
     image: "/images/installation/installation-solar-array.jpg",
     alt: "A large solar array covering a rooftop.",
+    focus: ["Property requirements", "Energy priorities", "System planning"],
   },
 ];
 
@@ -83,13 +90,7 @@ export default function InstallationServices() {
       />
 
       <section className="installation-hero" aria-labelledby="installation-title">
-        <img
-          className="installation-hero-image"
-          src={publicAsset("/images/installation/installation-residential.jpg")}
-          alt=""
-          fetchPriority="high"
-        />
-        <div className="container installation-hero-content">
+        <div className="container installation-hero-layout">
           <div className="installation-hero-copy">
             <h1 id="installation-title">Solar installation, planned around you.</h1>
             <p>
@@ -109,27 +110,13 @@ export default function InstallationServices() {
               </a>
             </div>
           </div>
-        </div>
-        <a className="installation-scroll-link" href="#installation-guidance">
-          <span>Explore the process</span>
-          <span aria-hidden="true" />
-        </a>
-      </section>
-
-      <section className="installation-highlights" aria-label="Installation enquiries">
-        <div className="container installation-highlights-grid">
-          <article>
-            <h2>For homes and businesses</h2>
-            <p>Discuss solar for your home, workplace or organisation.</p>
-          </article>
-          <article>
-            <h2>Products and installation</h2>
-            <p>Explore panels, batteries, inverters and installation options.</p>
-          </article>
-          <article>
-            <h2>Across Nigeria</h2>
-            <p>Share your location so we can talk through your project.</p>
-          </article>
+          <div className="installation-hero-visual">
+            <img
+              src={publicAsset("/images/installation/installation-residential.jpg")}
+              alt="Solar panels installed on the roof of a home."
+              fetchPriority="high"
+            />
+          </div>
         </div>
       </section>
 
@@ -215,17 +202,17 @@ export default function InstallationServices() {
         </div>
       </section>
 
-      <section className="installation-services section dark" id="installation-services">
+      <section className="installation-services section section-soft" id="installation-services">
         <div className="container">
-          <div className="installation-section-heading installation-section-heading-light">
-            <h2>Explore solar solutions for your property.</h2>
+          <div className="installation-section-heading">
+            <h2>Practical solar solutions for the way you live and work.</h2>
             <p>
               From a family home to a commercial site, start with the needs of your space and
               discuss the options with our team.
             </p>
           </div>
-          <div className="installation-service-grid">
-            {installationServices.map((service) => (
+          <div className="installation-service-list">
+            {installationServices.map((service, index) => (
               <article className="installation-service-card" key={service.title}>
                 <img
                   src={publicAsset(service.image)}
@@ -233,21 +220,26 @@ export default function InstallationServices() {
                   loading="lazy"
                   decoding="async"
                 />
-                <div>
+                <div className="installation-service-copy">
+                  <div className="installation-service-label">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <span>{service.label}</span>
+                  </div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
+                  <ul>
+                    {service.focus.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <WhatsAppLink
+                    className="btn btn-navy"
+                    message={messages.installation()}
+                    event="whatsapp_installation_click"
+                  >
+                    Ask about this option
+                  </WhatsAppLink>
                 </div>
               </article>
             ))}
-          </div>
-          <div className="installation-service-action">
-            <WhatsAppLink
-              className="btn btn-gold"
-              message={messages.installation()}
-              event="whatsapp_installation_click"
-            >
-              Talk to us about your project
-            </WhatsAppLink>
           </div>
         </div>
       </section>
@@ -270,13 +262,32 @@ export default function InstallationServices() {
         </div>
       </section>
 
-      <CTASection
-        title="Ready to talk about solar for your property?"
-        text="Share your location and power needs with Abeeb Power to get started."
-        message={messages.installation()}
-        event="whatsapp_installation_click"
-        label="Request an installation quote"
-      />
+      <section className="installation-recommendation section">
+        <div className="container">
+          <div className="installation-recommendation-panel">
+            <div>
+              <h2>Not sure which solar option you need?</h2>
+              <p>
+                Tell us what you are trying to power. We can help you understand the options to
+                consider for your property.
+              </p>
+              <WhatsAppLink
+                className="btn btn-gold"
+                message={messages.installation()}
+                event="whatsapp_installation_click"
+              >
+                Get guidance on WhatsApp
+              </WhatsAppLink>
+            </div>
+            <img
+              src={publicAsset("/images/installation/installation-solar-array.jpg")}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
     </>
   );
 }

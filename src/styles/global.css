@@ -653,22 +653,16 @@ html.js[data-scroll-motion-ready="true"] [data-scroll-reveal="visible"]{opacity:
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-.installation-hero{position:relative;display:grid;min-height:min(46rem,calc(100svh - var(--navigation-height)));align-items:center;overflow:clip;isolation:isolate;background:var(--navy);color:var(--white)}
-.installation-hero::before{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--color-overlay) 0%,var(--color-navy-overlay-mid) 55%,var(--color-navy-overlay-faint) 100%),linear-gradient(0deg,var(--navy) 0%,transparent 62%);content:""}
-.installation-hero-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
-.installation-hero-content{position:relative;z-index:2;padding-block:var(--space-9)}
-.installation-hero-copy{display:grid;justify-items:center;max-width:56rem;margin-inline:auto;text-align:center}
-.installation-hero h1{max-width:16ch;margin-bottom:var(--space-4);color:var(--white);font-size:clamp(2.8rem,6.6vw,5.25rem);letter-spacing:-.045em;line-height:1.02}
-.installation-hero-copy p{max-width:54ch;margin:0;color:var(--white);font-size:var(--text-lead)}
-.installation-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3);margin-top:var(--space-5)}
-.installation-hero-actions .btn{border-radius:var(--radius-pill)}
-.installation-scroll-link{position:absolute;left:var(--container-gutter);bottom:var(--space-5);z-index:2;display:grid;justify-items:center;gap:var(--space-2);color:var(--white);font-size:var(--text-caption);text-decoration:none}
-.installation-scroll-link span:last-child{width:1px;height:2.25rem;background:var(--gold)}
-.installation-highlights{padding:0 0 var(--space-7);background:var(--navy)}
-.installation-highlights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
-.installation-highlights-grid article{min-height:8.5rem;padding:var(--space-4);border:var(--border-width) solid var(--color-border-on-dark);border-radius:var(--radius-card);background:var(--navy-2)}
-.installation-highlights-grid h2{margin-bottom:var(--space-2);color:var(--white);font-size:var(--text-subheading)}
-.installation-highlights-grid p{margin:0;color:var(--silver);font-size:var(--text-small)}
+.installation-hero,.projects-hero{background:var(--navy);color:var(--white);padding:clamp(var(--space-7),8vw,var(--space-9)) 0}
+.installation-hero-layout,.projects-hero-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(var(--space-5),7vw,var(--space-8))}
+.installation-hero-copy,.projects-hero-copy{max-width:40rem}
+.installation-hero h1,.projects-hero h1{max-width:15ch;margin-bottom:var(--space-4);color:var(--white);font-size:clamp(2.5rem,5.3vw,4.35rem);letter-spacing:-.04em;line-height:1.04}
+.installation-hero-copy p,.projects-hero-copy p{max-width:52ch;margin:0;color:var(--silver);font-size:var(--text-lead)}
+.installation-hero-actions,.projects-hero-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-5)}
+.installation-hero-actions .btn,.projects-hero-actions .btn{border-radius:var(--radius-pill)}
+.installation-hero-visual,.projects-hero-visual{min-width:0;overflow:clip;border-radius:var(--radius-card);background:var(--navy-2)}
+.installation-hero-visual img,.projects-hero-visual img{width:100%;aspect-ratio:1.25;object-fit:cover}
+.projects-hero-visual img{aspect-ratio:1.3}
 .installation-guidance{background:var(--navy)}
 .installation-guidance-grid{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr);align-items:stretch;gap:var(--space-3)}
 .installation-guidance-image{min-height:27rem;overflow:clip;border-radius:var(--radius-card)}
@@ -698,48 +692,75 @@ html.js[data-scroll-motion-ready="true"] [data-scroll-reveal="visible"]{opacity:
 .installation-why-copy ol{display:grid;gap:0;padding:0;margin:var(--space-5) 0 0;list-style:none}
 .installation-why-copy ol li{display:grid;grid-template-columns:2.25rem minmax(0,1fr);align-items:center;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:var(--border-width) solid var(--color-border)}
 .installation-why-copy ol li strong{font-size:var(--text-control);font-weight:var(--font-weight-medium)}
-.installation-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
-.installation-service-card{overflow:clip;border:var(--border-width) solid var(--color-border);border-radius:var(--radius-card);background:var(--white);color:var(--ink)}
-.installation-service-card img{width:100%;aspect-ratio:16 / 9;object-fit:cover}
-.installation-service-card>div{padding:var(--space-4) var(--space-5) var(--space-5)}
-.installation-service-card h3{margin-bottom:var(--space-2);font-size:var(--text-subheading)}
-.installation-service-card p{margin:0;color:var(--color-ink-muted);font-size:var(--text-small)}
-.installation-section-heading-light h2{color:var(--white)}
-.installation-section-heading-light p{color:var(--silver)}
-.installation-service-action{display:flex;justify-content:center;margin-top:var(--space-6)}
-.installation-service-action .btn{border-radius:var(--radius-pill)}
+.installation-service-list{display:grid;gap:var(--space-3)}
+.installation-service-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;gap:var(--space-5);padding:var(--space-3);overflow:clip;border:var(--border-width) solid var(--color-border);border-radius:var(--radius-card);background:var(--white);color:var(--ink)}
+.installation-service-card>img{width:100%;height:100%;min-height:18rem;object-fit:cover;border-radius:var(--radius-control)}
+.installation-service-copy{display:flex;flex-direction:column;align-items:flex-start;padding:var(--space-4) var(--space-4) var(--space-4) 0}
+.installation-service-label,.projects-gallery-label{display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-3);color:var(--color-ink-muted);font-size:var(--text-caption)}
+.installation-service-label span:first-child,.projects-gallery-label span:first-child{display:grid;width:2rem;height:2rem;place-items:center;border-radius:var(--radius-round);background:var(--color-brand-gold);color:var(--navy);font-weight:var(--font-weight-bold)}
+.installation-service-copy h3{margin-bottom:var(--space-2);font-size:var(--text-subheading)}
+.installation-service-copy>p{margin:0;color:var(--color-ink-muted);font-size:var(--text-small)}
+.installation-service-copy ul,.projects-gallery-copy ul{display:grid;gap:var(--space-1);padding-left:1.2rem;margin:var(--space-3) 0 var(--space-4);color:var(--color-ink-muted);font-size:var(--text-caption)}
+.installation-service-copy .btn{margin-top:auto;border-radius:var(--radius-pill)}
 .installation-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);padding:0;margin:0;list-style:none}
 .installation-steps li{display:flex;min-height:14rem;flex-direction:column;align-items:flex-start;padding:var(--space-5);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-card);background:var(--white)}
 .installation-steps li>span{width:auto;padding-inline:var(--space-2);border-radius:var(--radius-pill);font-weight:var(--font-weight-bold)}
 .installation-steps h3{margin:auto 0 var(--space-2);font-size:var(--text-subheading)}
 .installation-steps p{margin:0;color:var(--color-ink-muted);font-size:var(--text-small)}
-
+.projects-highlights{border-bottom:var(--border-width) solid var(--color-border);background:var(--white)}
+.projects-highlights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);padding-block:var(--space-4)}
+.projects-highlights-grid p{margin:0;color:var(--navy);font-size:var(--text-small);font-weight:var(--font-weight-medium);text-align:center}
+.projects-section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,.75fr);align-items:end;gap:var(--space-6);margin-bottom:var(--space-6)}
+.projects-section-heading h2{max-width:20ch;margin:0;font-size:clamp(1.8rem,3.8vw,3rem)}
+.projects-section-heading p{margin:0;color:var(--color-ink-muted)}
+.projects-gallery-list{display:grid;gap:var(--space-3)}
+.projects-gallery-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:stretch;gap:var(--space-5);padding:var(--space-3);overflow:clip;border:var(--border-width) solid var(--color-border);border-radius:var(--radius-card);background:var(--soft)}
+.projects-gallery-card>img{width:100%;height:100%;min-height:20rem;object-fit:cover;border-radius:var(--radius-control)}
+.projects-gallery-copy{display:flex;flex-direction:column;align-items:flex-start;padding:var(--space-4) var(--space-4) var(--space-4) 0}
+.projects-gallery-label span:last-child{font-weight:var(--font-weight-medium)}
+.projects-gallery-copy h3{margin-bottom:var(--space-2);font-size:var(--text-subheading)}
+.projects-gallery-copy>p{margin:0;color:var(--color-ink-muted);font-size:var(--text-small)}
+.projects-gallery-copy ul{margin-bottom:0}
+.projects-planning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+.projects-planning-grid article{display:flex;min-height:13rem;flex-direction:column;align-items:flex-start;padding:var(--space-5);border:var(--border-width) solid var(--color-border);border-radius:var(--radius-card);background:var(--white)}
+.projects-planning-grid article>span{display:grid;width:2.25rem;height:2.25rem;place-items:center;border-radius:var(--radius-round);background:var(--navy);color:var(--white);font-size:var(--text-caption);font-weight:var(--font-weight-bold)}
+.projects-planning-grid h3{margin:auto 0 var(--space-2);font-size:var(--text-subheading)}
+.projects-planning-grid p{margin:0;color:var(--color-ink-muted);font-size:var(--text-small)}
+.installation-recommendation-panel,.projects-recommendation-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:var(--space-6);overflow:clip;padding:var(--space-6);border-radius:var(--radius-card);background:linear-gradient(110deg,var(--color-brand-navy-deep),var(--color-brand-navy));color:var(--white)}
+.installation-recommendation-panel h2,.projects-recommendation-panel h2{max-width:18ch;margin-bottom:var(--space-3);color:var(--white)}
+.installation-recommendation-panel p,.projects-recommendation-panel p{max-width:48ch;color:var(--silver)}
+.installation-recommendation-panel img,.projects-recommendation-panel img{width:100%;height:100%;min-height:16rem;max-height:22rem;object-fit:cover;border-radius:var(--radius-control)}
+.installation-recommendation-panel .btn,.projects-recommendation-panel .btn{border-radius:var(--radius-pill)}
 @media (max-width:820px){
-  .installation-hero{min-height:min(42rem,calc(100svh - var(--navigation-height)))}
-  .installation-hero::before{background:linear-gradient(90deg,var(--color-overlay),var(--color-navy-overlay-mid)),linear-gradient(0deg,var(--navy),transparent 58%)}
-  .installation-hero-image{object-position:58% center}
+  .installation-hero-layout,.projects-hero-layout{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+  .installation-hero-copy,.projects-hero-copy{max-width:44rem}
+  .installation-hero-visual img,.projects-hero-visual img{aspect-ratio:16 / 9}
   .installation-guidance-grid{grid-template-columns:minmax(0,1fr)}
   .installation-guidance-image{min-height:clamp(18rem,65vw,28rem)}
   .installation-guidance-image img{object-position:center 30%}
   .installation-section-heading{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
   .installation-why-grid{gap:var(--space-5)}
+  .projects-section-heading{grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+  .projects-gallery-card{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--space-4)}
 }
 @media (max-width:600px){
-  .installation-hero{min-height:min(44rem,calc(100svh - var(--navigation-height)))}
-  .installation-hero-content{padding-block:var(--space-8)}
-  .installation-hero h1{max-width:13ch;font-size:clamp(2.7rem,11vw,3.7rem)}
+  .installation-hero,.projects-hero{padding-block:var(--space-6)}
+  .installation-hero h1,.projects-hero h1{max-width:13ch;font-size:clamp(2.5rem,10vw,3.5rem)}
   .installation-hero-copy p{font-size:var(--text-body)}
-  .installation-hero-actions{width:100%;max-width:22rem;flex-direction:column}
-  .installation-hero-actions .btn{width:100%}
-  .installation-scroll-link{display:none}
-  .installation-highlights{padding-bottom:var(--space-5)}
-  .installation-highlights-grid{grid-template-columns:minmax(0,1fr)}
-  .installation-highlights-grid article{min-height:0}
+  .projects-hero-copy p{font-size:var(--text-body)}
+  .installation-hero-actions,.projects-hero-actions{width:100%;max-width:24rem;flex-direction:column}
+  .installation-hero-actions .btn,.projects-hero-actions .btn{width:100%}
+  .projects-highlights-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-2);padding-block:var(--space-4)}
+  .projects-highlights-grid p{text-align:left}
   .installation-guidance-panel{padding:var(--space-4)}
   .installation-reasons{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
-  .installation-clarity-grid,.installation-service-grid,.installation-steps{grid-template-columns:minmax(0,1fr)}
+  .installation-clarity-grid,.installation-steps,.projects-planning-grid{grid-template-columns:minmax(0,1fr)}
   .installation-clarity-grid article,.installation-steps li{min-height:11rem}
   .installation-why-grid{grid-template-columns:minmax(0,1fr)}
   .installation-why-image{min-height:clamp(16rem,68vw,24rem)}
-  .installation-service-card>div{padding:var(--space-4)}
+  .installation-service-card,.projects-gallery-card{grid-template-columns:minmax(0,1fr);gap:var(--space-3);padding:var(--space-2)}
+  .installation-service-card>img,.projects-gallery-card>img{min-height:0;aspect-ratio:16 / 10}
+  .installation-service-copy,.projects-gallery-copy{padding:var(--space-3)}
+  .installation-recommendation-panel,.projects-recommendation-panel{grid-template-columns:minmax(0,1fr);gap:var(--space-4);padding:var(--space-4)}
+  .installation-recommendation-panel img,.projects-recommendation-panel img{min-height:12rem;max-height:16rem}
 }

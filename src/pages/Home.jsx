@@ -567,10 +567,10 @@ export default function Home() {
       <section className="home-projects section dark">
         <div className="container home-project-layout">
           <div className="home-project-copy" data-scroll-reveal="ready">
-            <h2>Installation project showcase.</h2>
+            <h2>Solar installation image gallery.</h2>
             <p>
-              A closer look at completed solar installations by Abeeb Power Technology, from rooftop
-              panels to battery storage.
+              Explore solar panel and battery imagery to picture a setup that could fit your
+              property.
             </p>
             <Link to="/projects" className="btn btn-outline">Visit the projects gallery</Link>
           </div>

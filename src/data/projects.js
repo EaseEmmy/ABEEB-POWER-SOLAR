@@ -1,4 +1,4 @@
-// Completed installations approved by Abeeb Power for publication.
+// User-supplied installation imagery for visual reference; client-specific project details are not provided.
 import { publicAsset } from "./siteConfig";
 
 export const projects = [
