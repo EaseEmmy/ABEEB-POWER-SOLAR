@@ -1,6 +1,8 @@
 // Product information below is transcribed from supplied product images.
 // Confirm specifications, price, availability and warranty terms with Abeeb Power.
 // price: number (₦) or null → shows "Request current price".
+import { publicAsset } from "./siteConfig";
+
 export const categories = [
   { slug: "lithium-batteries", name: "Lithium Batteries", blurb: "Energy storage for homes, businesses and institutions." },
   { slug: "inverters", name: "Solar Inverters", blurb: "Inverters to convert and manage solar power." },
@@ -81,7 +83,10 @@ export const products = [
       "/images/products/charge-controller-05.jpg",
     ],
   },
-];
+].map((product) => ({
+  ...product,
+  images: product.images.map(publicAsset),
+}));
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug);
 export const formatPrice = (n) => "₦" + Number(n).toLocaleString("en-NG");

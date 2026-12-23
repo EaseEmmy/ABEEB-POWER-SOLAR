@@ -1,5 +1,8 @@
 // Single source of truth for business facts. Edit here, not in components.
 // Anything not confirmed by the client stays null/flagged — never invent values.
+export const publicAsset = (path) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+
 export const siteConfig = {
   name: "Abeeb Power Technology",
   tagline: "Light Up Everything.",
@@ -14,7 +17,7 @@ export const siteConfig = {
   warranty: { years: 2, confirmed: false }, // TODO: confirm what the warranty covers
   foundedYear: null, // TODO: confirm "14" (2014 or 14 years?)
   social: {}, // TODO: add when supplied
-  logoSrc: "/assets/logo.png",
+  logoSrc: publicAsset("/assets/logo.png"),
 };
 
 export const nav = [

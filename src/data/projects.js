@@ -1,4 +1,6 @@
 // Completed installations approved by Abeeb Power for publication.
+import { publicAsset } from "./siteConfig";
+
 export const projects = [
   {
     id: "installation-01",
@@ -32,4 +34,7 @@ export const projects = [
     title: null,
     location: null,
   },
-];
+].map((project) => ({
+  ...project,
+  src: publicAsset(project.src),
+}));

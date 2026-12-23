@@ -1,5 +1,6 @@
 import Seo from "../components/Seo";
 import { CTASection } from "../components/Pieces";
+import { publicAsset } from "../data/siteConfig";
 import { messages } from "../lib/whatsapp";
 
 const principles = [
@@ -41,12 +42,12 @@ export default function About() {
           </div>
           <div className="about-opening-gallery" aria-label="Solar installation photography">
             <img
-              src="/images/about/about-solar-planning.jpg"
+              src={publicAsset("/images/about/about-solar-planning.jpg")}
               alt="Installers preparing a ground-mounted solar panel array."
               fetchpriority="high"
             />
             <img
-              src="/images/about/about-solar-installation-01.jpg"
+              src={publicAsset("/images/about/about-solar-installation-01.jpg")}
               alt="Technicians positioning solar panels on a tiled rooftop."
               loading="lazy"
               decoding="async"
@@ -63,7 +64,7 @@ export default function About() {
           <div className="about-story-grid">
             <div className="about-story-image">
               <img
-                src="/images/about/about-solar-installation-02.jpg"
+                src={publicAsset("/images/about/about-solar-installation-02.jpg")}
                 alt="Solar panels being installed on a residential rooftop."
                 loading="lazy"
                 decoding="async"
@@ -117,7 +118,7 @@ export default function About() {
         <div className="container about-systems-grid">
           <div className="about-systems-image">
             <img
-              src="/images/about/about-solar-installation-03.jpg"
+              src={publicAsset("/images/about/about-solar-installation-03.jpg")}
               alt="Installed solar inverters and battery storage equipment."
               loading="lazy"
               decoding="async"
@@ -151,13 +152,13 @@ export default function About() {
           </div>
           <div className="about-purpose-gallery" aria-label="Solar power equipment and installation">
             <img
-              src="/images/about/about-solar-installation-04.jpg"
+              src={publicAsset("/images/about/about-solar-installation-04.jpg")}
               alt="Solar inverter and battery equipment installed indoors."
               loading="lazy"
               decoding="async"
             />
             <img
-              src="/images/about/about-solar-installation-05.jpg"
+              src={publicAsset("/images/about/about-solar-installation-05.jpg")}
               alt="Solar panels connected to an inverter and lithium battery storage."
               loading="lazy"
               decoding="async"

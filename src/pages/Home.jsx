@@ -9,7 +9,7 @@ import ServiceMarquee from "../components/ServiceMarquee";
 import { products } from "../data/products";
 import { projects } from "../data/projects";
 import { testimonials } from "../data/testimonials";
-import { siteConfig as s } from "../data/siteConfig";
+import { publicAsset, siteConfig as s } from "../data/siteConfig";
 import { messages } from "../lib/whatsapp";
 
 const solutions = [
@@ -84,7 +84,10 @@ const process = [
       "/images/process/installation-05.jpg",
     ],
   },
-];
+].map((step) => ({
+  ...step,
+  images: step.images.map(publicAsset),
+}));
 
 const applianceCircuits = [
   { id: "air-conditioning", title: "Air conditioning", detail: "Higher-demand appliance", demoLoadKw: 1.25 },
@@ -245,7 +248,7 @@ export default function Home() {
       <section className="home-hero" aria-labelledby="home-title">
         <img
           className="home-hero-image"
-          src="/images/solar-hero.jpg"
+          src={publicAsset("/images/solar-hero.jpg")}
           alt="Rows of solar panels beneath a bright sky."
           fetchpriority="high"
         />
@@ -295,7 +298,7 @@ export default function Home() {
         <div className="container home-who-layout" data-scroll-reveal="ready">
           <figure className="home-who-image">
             <img
-              src="/images/process/installation-02.jpg"
+              src={publicAsset("/images/process/installation-02.jpg")}
               alt="A solar installer fitting a rooftop solar panel."
               loading="lazy"
               decoding="async"
