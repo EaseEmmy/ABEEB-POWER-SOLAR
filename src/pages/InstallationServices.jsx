@@ -27,7 +27,7 @@ const installationServices = [
     label: "Residential",
     title: "Solar panel installation",
     text: "Discuss a rooftop or ground-mounted solar setup for your property.",
-    image: "/images/installation/installation-residential.jpg",
+    image: "/images/installation/installation-roof-system.jpg",
     alt: "A home rooftop fitted with solar panels.",
     focus: ["Roof and available space", "Energy priorities", "System options"],
   },
@@ -35,24 +35,24 @@ const installationServices = [
     label: "Storage",
     title: "Battery storage and backup",
     text: "Explore energy storage for the times your property needs backup power.",
-    image: "/images/installation/installation-inverter-system.jpg",
-    alt: "Power equipment mounted in an outdoor cabinet.",
+    image: "/images/installation/installation-teamwork.jpg",
+    alt: "Solar inverter and battery equipment installed beside a building.",
     focus: ["Backup needs", "Battery options", "Inverter compatibility"],
   },
   {
-    label: "System care",
+    label: "Installation planning",
     title: "Installation planning",
     text: "Talk through your property, the installation scope and equipment options.",
-    image: "/images/installation/installation-teamwork.jpg",
-    alt: "A solar technician checking a panel installation.",
+    image: "/images/projects/installation-project-03.jpg",
+    alt: "Workers fitting solar panels on a residential roof.",
     focus: ["Site requirements", "Equipment placement", "Installation scope"],
   },
   {
     label: "Commercial",
     title: "Commercial solar",
     text: "Discuss solar options for a business, workplace or institution.",
-    image: "/images/installation/installation-solar-array.jpg",
-    alt: "A large solar array covering a rooftop.",
+    image: "/images/installation/installation-inverter-system.jpg",
+    alt: "Solar panels arranged across an expansive rooftop.",
     focus: ["Property requirements", "Energy priorities", "System planning"],
   },
 ];
@@ -113,7 +113,7 @@ export default function InstallationServices() {
           <div className="installation-hero-visual">
             <img
               src={publicAsset("/images/installation/installation-residential.jpg")}
-              alt="Solar panels installed on the roof of a home."
+              alt="A worker stands beneath a solar panel array at an installation site."
               fetchPriority="high"
             />
           </div>
