@@ -1,50 +1,282 @@
 import Seo from "../components/Seo";
-import { SectionHeading, CTASection } from "../components/Pieces";
+import { CTASection } from "../components/Pieces";
+import { WhatsAppLink } from "../components/WhatsApp";
+import { publicAsset } from "../data/siteConfig";
 import { messages } from "../lib/whatsapp";
 
-// Proposed process: client to confirm before launch.
-const steps = [
-  ["Customer enquiry", "You contact us on WhatsApp."],
-  ["Discussion of power needs", "We learn what you need to power."],
-  ["Site or project assessment", "Where required, we assess the site."],
-  ["Product and system recommendation", "We recommend suitable products."],
-  ["Quotation and approval", "You review the quote and approve."],
-  ["Installation and handover", "We install and hand over the system."],
-  ["After-sales support", "We remain available afterwards."],
+const reasons = [
+  {
+    title: "Recommendations for your property",
+    text: "Start with your space, energy use and the appliances you want to power.",
+  },
+  {
+    title: "Practical product guidance",
+    text: "Explore panels, batteries and inverters in terms you can understand.",
+  },
+  {
+    title: "A clear way forward",
+    text: "Discuss the scope, location and next steps before deciding how to proceed.",
+  },
+  {
+    title: "Support beyond the enquiry",
+    text: "Get in touch with questions about your products or installation.",
+  },
 ];
-const audiences = ["Homes", "Businesses", "Factories", "Churches", "Schools", "Hospitals", "Contractors", "Institutions"];
+
+const installationServices = [
+  {
+    title: "Solar panel installation",
+    text: "Discuss a rooftop or ground-mounted solar setup for your property.",
+    image: "/images/installation/installation-roof-system.jpg",
+    alt: "A home rooftop fitted with solar panels.",
+  },
+  {
+    title: "Battery storage and backup",
+    text: "Explore energy storage for the times your property needs backup power.",
+    image: "/images/installation/installation-inverter-system.jpg",
+    alt: "Power equipment mounted in an outdoor cabinet.",
+  },
+  {
+    title: "Installation planning",
+    text: "Talk through your property, the installation scope and equipment options.",
+    image: "/images/installation/installation-teamwork.jpg",
+    alt: "A solar technician checking a panel installation.",
+  },
+  {
+    title: "Commercial solar",
+    text: "Discuss solar options for a business, workplace or institution.",
+    image: "/images/installation/installation-solar-array.jpg",
+    alt: "A large solar array covering a rooftop.",
+  },
+];
+
+const steps = [
+  {
+    title: "Tell us what you need",
+    text: "Share your location, property type and the appliances you want to power.",
+  },
+  {
+    title: "Explore suitable options",
+    text: "Discuss products, installation requirements and the quotation for your project.",
+  },
+  {
+    title: "Plan the next step",
+    text: "Review the proposal and decide how you would like to continue.",
+  },
+];
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m6 12 4 4 8-8" />
+    </svg>
+  );
+}
 
 export default function InstallationServices() {
   return (
     <>
-      <Seo title="Solar Installation" path="/solar-installation" description="Solar installation for homes, businesses, factories, churches, schools, hospitals and institutions across Nigeria. Request a quote on WhatsApp." />
-      <section className="page-hero"><div className="container"><h1>Solar installation</h1><p className="lead">Tell us about your property and power needs. We will guide you on the next step.</p></div></section>
+      <Seo
+        title="Solar Installation"
+        path="/solar-installation"
+        description="Explore solar panel installation, battery storage and solar options for homes, businesses and institutions across Nigeria."
+      />
 
-      <section className="section">
-        <div className="container">
-          <SectionHeading title="Who the service is for" />
-          <ul className="chips">{audiences.map((a) => <li key={a}>{a}</li>)}</ul>
+      <section className="installation-hero" aria-labelledby="installation-title">
+        <img
+          className="installation-hero-image"
+          src={publicAsset("/images/installation/installation-hero.jpg")}
+          alt=""
+          fetchPriority="high"
+        />
+        <div className="container installation-hero-content">
+          <div className="installation-hero-copy">
+            <h1 id="installation-title">Solar installation, planned around you.</h1>
+            <p>
+              Explore a practical solar solution for your property, power needs and plans for
+              reliable energy.
+            </p>
+            <div className="installation-hero-actions">
+              <WhatsAppLink
+                className="btn btn-gold"
+                message={messages.installation()}
+                event="whatsapp_installation_click"
+              >
+                Request an installation quote
+              </WhatsAppLink>
+              <a className="btn btn-outline" href="#installation-services">
+                Explore installation options
+              </a>
+            </div>
+          </div>
+        </div>
+        <a className="installation-scroll-link" href="#installation-guidance">
+          <span>Explore the process</span>
+          <span aria-hidden="true" />
+        </a>
+      </section>
+
+      <section className="installation-highlights" aria-label="Installation enquiries">
+        <div className="container installation-highlights-grid">
+          <article>
+            <h2>For homes and businesses</h2>
+            <p>Discuss solar for your home, workplace or organisation.</p>
+          </article>
+          <article>
+            <h2>Products and installation</h2>
+            <p>Explore panels, batteries, inverters and installation options.</p>
+          </article>
+          <article>
+            <h2>Across Nigeria</h2>
+            <p>Share your location so we can talk through your project.</p>
+          </article>
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="installation-guidance section" id="installation-guidance">
+        <div className="container installation-guidance-grid">
+          <div className="installation-guidance-image">
+            <img
+              src={publicAsset("/images/installation/installation-guidance.jpg")}
+              alt="A worker holding a hard hat during project planning."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="installation-guidance-panel">
+            <h2>Why choose Abeeb Power?</h2>
+            <ul className="installation-reasons">
+              {reasons.map((reason) => (
+                <li key={reason.title}>
+                  <span className="installation-check"><CheckIcon /></span>
+                  <span>
+                    <strong>{reason.title}</strong>
+                    <span>{reason.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="installation-clarity section section-soft">
         <div className="container">
-          <SectionHeading title="How it works" intro="A proposed process, shared so you know what to expect." />
-          <ol className="steps">
-            {steps.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}
+          <div className="installation-section-heading">
+            <h2>Make your next solar decision with more clarity.</h2>
+            <p>
+              Solar can feel complicated at first. Start with what matters at your property and
+              explore the options one conversation at a time.
+            </p>
+          </div>
+          <div className="installation-clarity-grid">
+            <article>
+              <span>01</span>
+              <h3>Understand your energy use</h3>
+              <p>List the appliances and spaces you want your system to support.</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>Compare the right options</h3>
+              <p>Talk through system types, storage and the details that matter to you.</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>Know what happens next</h3>
+              <p>Ask about the installation scope, location and quotation before proceeding.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="installation-why section">
+        <div className="container installation-why-grid">
+          <div className="installation-why-image">
+            <img
+              src={publicAsset("/images/installation/installation-residential.jpg")}
+              alt="Solar panels installed on the roof of a home."
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="installation-why-copy">
+            <h2>Solar that starts with what matters to you.</h2>
+            <p>
+              Your property, energy use and priorities shape the conversation. Abeeb Power helps
+              you explore products and installation options before you choose a way forward.
+            </p>
+            <ol>
+              <li><span>01</span><strong>A plan shaped around your property</strong></li>
+              <li><span>02</span><strong>Clear, practical product guidance</strong></li>
+              <li><span>03</span><strong>Options for solar and battery storage</strong></li>
+              <li><span>04</span><strong>A point of contact for your questions</strong></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section className="installation-services section dark" id="installation-services">
+        <div className="container">
+          <div className="installation-section-heading installation-section-heading-light">
+            <h2>Explore solar solutions for your property.</h2>
+            <p>
+              From a family home to a commercial site, start with the needs of your space and
+              discuss the options with our team.
+            </p>
+          </div>
+          <div className="installation-service-grid">
+            {installationServices.map((service) => (
+              <article className="installation-service-card" key={service.title}>
+                <img
+                  src={publicAsset(service.image)}
+                  alt={service.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="installation-service-action">
+            <WhatsAppLink
+              className="btn btn-gold"
+              message={messages.installation()}
+              event="whatsapp_installation_click"
+            >
+              Talk to us about your project
+            </WhatsAppLink>
+          </div>
+        </div>
+      </section>
+
+      <section className="installation-process section section-soft">
+        <div className="container">
+          <div className="installation-section-heading">
+            <h2>From first conversation to next steps.</h2>
+            <p>Tell us what you are planning and we can take it from there together.</p>
+          </div>
+          <ol className="installation-steps">
+            {steps.map((step, index) => (
+              <li key={step.title}>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container prose">
-          <h2>Coverage</h2>
-          <p>We take on projects across all 36 states in Nigeria.</p>
-        </div>
-      </section>
-
-      <CTASection title="Ready to explore solar for your property?" text="Share your location and power needs to get started."
-        message={messages.installation()} event="whatsapp_installation_click" label="Request an Installation Quote" />
+      <CTASection
+        title="Ready to talk about solar for your property?"
+        text="Share your location and power needs with Abeeb Power to get started."
+        message={messages.installation()}
+        event="whatsapp_installation_click"
+        label="Request an installation quote"
+      />
     </>
   );
 }
